@@ -6,7 +6,7 @@
 
 Video player for high-refresh displays, HDR films and a more visual way to navigate your videos.
 
-[![Download Windows alpha](https://img.shields.io/badge/Download-Windows%20alpha-8bd5ca?style=for-the-badge)](https://github.com/elvaleto/delta-player-distr/releases/latest) [![All releases](https://img.shields.io/badge/All-releases-30363d?style=for-the-badge)](https://github.com/elvaleto/delta-player-distr/releases) [![Changelog](https://img.shields.io/badge/Changelog-Release%20History-3b82f6?style=for-the-badge)](CHANGELOG.md)
+[![Download Windows](https://img.shields.io/badge/Download-Windows-8bd5ca?style=for-the-badge)](https://github.com/elvaleto/delta-player-distr/releases/latest) [![All releases](https://img.shields.io/badge/All-releases-30363d?style=for-the-badge)](https://github.com/elvaleto/delta-player-distr/releases) [![Changelog](https://img.shields.io/badge/Changelog-Release%20History-3b82f6?style=for-the-badge)](CHANGELOG.md)
 
 ![Windows 11 x64](https://img.shields.io/badge/Windows%2011-x64-3878c7?style=flat-square) ![NVIDIA RTX](https://img.shields.io/badge/NVIDIA-RTX-76b900?style=flat-square&logo=nvidia&logoColor=white) ![RIFE](https://img.shields.io/badge/Interpolation-RIFE%20%2F%20Micro%20Riffe-a78bfa?style=flat-square) ![Renderers](https://img.shields.io/badge/Direct3D%2012-Vulkan-64748b?style=flat-square)
 
@@ -62,7 +62,7 @@ Video player for high-refresh displays, HDR films and a more visual way to navig
 <details>
 <summary>Compatibility</summary>
 
-Windows 11 x64. Direct3D 12 requires Feature Level 12_1 / Shader Model 6.6; Vulkan is a separate executable. Features depend on the GPU, driver and display. Native NVIDIA VFG targets GeForce RTX; other interpolation methods have their own requirements. VRR depends on display and driver configuration. Dolby Vision Profile 7 FEL residual is not applied. This is an alpha distribution; AMD and older GPU coverage remains limited.
+Windows 11 x64. Direct3D 12 requires Feature Level 12_1 / Shader Model 6.6; Vulkan is a separate executable. Features depend on the GPU, driver and display. Native NVIDIA VFG targets GeForce RTX; other interpolation methods have their own requirements. VRR depends on display and driver configuration. Dolby Vision Profile 7 FEL residual is not applied. AMD and older GPU coverage remains limited.
 
 </details>
 
@@ -101,7 +101,7 @@ flowchart LR
 
 ### File formats, hardware decoding, and online playback
 
-- **Local video and audio.** Open MKV (Matroska), MP4, WebM, MOV, and MPEG transport streams, including H.264 (AVC), H.265 (HEVC), VP9, and AV1 video. Play audio-only files such as FLAC, WAV, and MP3, or open Blu-ray BDMV folders and MPLS playlists.
+- **Local video and audio.** Open MKV (Matroska), MP4, WebM, MOV, and MPEG transport streams, including H.264 (AVC), H.265 (HEVC), VP9, and AV1 video. Play audio-only files such as FLAC, WAV, and MP3, view WebP files, or open Blu-ray BDMV folders, ISO images, and MPLS playlists.
 - **GPU video decoding & Cinema JPEG 2000.** The portable Windows 11 x64 ZIP includes separate Direct3D 12 and Vulkan executables. Features GPU-accelerated decoding for DCI 2K / 4K 12-bit Cinema JPEG 2000 (`mjp2` / `xyz12le`) streams: **NVIDIA nvJPEG2000** (CUDA / zero-copy Direct3D 12 CUDA in Graphics) on NVIDIA GeForce, and **libgail (Vulkan Compute)** for AMD Radeon and Intel GPUs. Automatic decoding also checks codec profiles and hardware capabilities for standard D3D12 Video Acceleration (D3D12VA) or Vulkan Video, falling back gracefully to FFmpeg software decoding when needed.
 - **Video on demand.** Open direct HTTP or HTTPS media links. The bundled YouTube resolver targets on-demand videos and can expose multiple qualities, separate audio and video streams, and storyboard previews where available. The player supports HTTP and SOCKS5 proxies and external providers through the Source API.
 
@@ -115,5 +115,5 @@ flowchart LR
 
 - **Timeline navigation.** Preview thumbnails on hover, jump to chapters, scrub through keyframes, and step forward or backward frame by frame, including generated frames. Copy the underlying source frame to the Windows clipboard at its original resolution.
 - **Marks and watch history.** Bookmark scenes with timestamps, thumbnails, and comments. Search marks by file or comment and jump to the saved scene. The searchable watch history saves thumbnails and resume positions for local and network-share videos.
-- **Playlists.** Open multiple files as a playlist or browse videos in the current folder. Choose whether playback advances, repeats, or stops at the end.
-- **Interface and diagnostics.** Customize HUD themes, keyboard shortcuts, and mouse controls. Search settings in English or Russian and keep separate configuration profiles. The technical on-screen display and searchable Media Information panel show codec, color, frame-rate, and audio routing details.
+- **Playlists.** Open multiple files or M3U/M3U8 playlists, or browse videos in the current folder. Drag audio files onto an open video to either replace playback or add an external audio track. Choose whether playback advances, repeats, or stops at the end.
+- **Interface and diagnostics.** Customize HUD themes, keyboard shortcuts, mouse controls, and optional gamepad bindings (Microsoft GameInput). Choose seek feedback behavior (off, compact bottom-left clock, or timeline reveal) and startup window sizing including fullscreen. Search settings in English or Russian and keep separate configuration profiles. The technical on-screen display and searchable Media Information panel show codec, color, frame-rate, and audio routing details.
