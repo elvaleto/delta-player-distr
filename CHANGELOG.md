@@ -11,19 +11,19 @@ All notable changes and release notes for Delta Player.
 
 ### [0.1.3 (build 1405)] - 2026-12-02
 #### Added & Improved
-- **Gamepad Support (Opt-in):**
-  - Added configurable controller support via `Microsoft GameInput` under **Hotkeys → Gamepad** (off by default, optional background input mode, 1- and 2-button chords such as `PadLT+PadX`, toggle-repeat fix, and isolated `lib/gameinput/GameInputRedist.dll` runtime).
+- **Gamepad Support:**
+  - Added optional controller support under **Hotkeys → Gamepad** (off by default, optional background input mode, and single-button or 2-button chord bindings).
 - **Playlists, Formats & Drag-and-Drop:**
-  - Added `.m3u` and `.m3u8` playlist parsing and opening (local/UNC, `file://` URIs, HTTP/HTTPS URLs, `#EXTINF` display titles, and nested playlists; HLS manifests are rejected as unsupported).
-  - Added `.webp` media and folder playlist support.
+  - Added `.m3u` and `.m3u8` playlist opening (local/network paths, `file://` links, HTTP/HTTPS URLs, `#EXTINF` display titles, and nested playlists; HLS manifests are rejected as unsupported).
+  - Added `.webp` media viewing and folder playlist navigation.
   - Dragging audio files onto an active player window now displays a split overlay to choose **Open file** or **Add external track**; dropping subtitles loads primary subtitles directly.
 - **Seek Feedback & HUD Timeline Polish:**
-  - Added configurable **Seek indicator** (`Off` / `Time` compact bottom-left clock / `Timeline` reveal) with shared `ui.seek_indicator_delay_ms` and millisecond `ui.hud_hide_delay_ms`.
-  - Fixed clipped dark drop shadow above the HUD timeline and eliminated horizontal digit shift when the position and duration badges merge.
+  - Added configurable **Seek indicator** (`Off` / `Time` compact bottom-left clock / `Timeline` reveal) with adjustable display duration and millisecond HUD auto-hide delay.
+  - Fixed the clipped dark shadow above the HUD timeline and eliminated horizontal digit shift when the position and duration badges merge.
 - **Window, Navigation & Playback:**
-  - Added `Fullscreen` option to **Window size on open** (`window.open_size=fullscreen`).
-  - Added `MediaPrev` / `MediaNext` default media-key hotkeys and **Ignored folders** (`system.history_ignore_folders`) to exclude selected folders from watch history.
-  - Added shared write-mode opening (`FILE_SHARE_WRITE`) with bounded EOF polling for growing local files, and keyframe seek alignment for unindexed MPEG-TS/PS streams.
+  - Added **Fullscreen** option to **Window size on open**.
+  - Added media-key hotkeys for previous and next files, and **Ignored folders** under Watch history settings to exclude selected folders from history recording.
+  - Added support for opening and playing local media files while they are actively being written or downloaded, and improved keyframe seek accuracy for unindexed MPEG-TS/PS streams.
 
 ---
 
@@ -66,12 +66,12 @@ All notable changes and release notes for Delta Player.
 ### [0.1.2 (build 1285)] - 2026-10-25
 #### Added & Improved
 - **Intelligent Decode Planner & CPU Fallback:**
-  - Added automatic decode planning (`decode_plan`) detecting GPU hardware decoder capabilities, profiles, and vendor quirks.
+  - Added automatic decode planning detecting GPU hardware decoder capabilities, profiles, and vendor quirks.
   - Graceful fallback to CPU decoding when the hardware decoder does not support a specific codec, profile, or bit depth, preventing playback failure or black screens.
   - Native 4:2:2 and high-bitdepth 4:2:0 processing on GPU: dedicated chroma plane uploading (`yuv420p16`, `yuv422p`, `yuv422p16`) for Direct3D 12 and Vulkan.
   - Vulkan Video 4:4:4 support and extended GPU chroma upsampling shaders.
 - **Audio HUD Meter & Track Routing:**
-  - Real-time pre-fader HUD audio meter (`ui.output_meter_skin`) showing unattenuated signal level and active channels even when muted or set to low volume.
+  - Real-time pre-fader HUD audio meter showing unattenuated signal level and active channels even when muted or set to low volume.
   - Audio route indicator and active audio stream format details in the HUD.
 - **Bidirectional Subtitles (FriBidi):**
   - Bundled `fribidi-0.dll` as a separate delay-loaded DLL under `lib/` for proper RTL text shaping (Arabic, Hebrew) and clean LGPL packaging.
@@ -84,7 +84,7 @@ All notable changes and release notes for Delta Player.
 ### [0.1.2 (build 1252)] - 2026-10-23
 #### Added & Improved
 - **Playback Speed Configuration:**
-  - Added playback speed settings under System (`system.playback_speed` and `system.playback_speed_enabled`).
+  - Added playback speed settings under System.
   - Option to automatically activate your preferred playback speed when opening new files and starting the player.
   - Chosen playback speed adjusted via HUD chip, slider, or context menu is now saved to `config.ini`.
 
@@ -93,14 +93,14 @@ All notable changes and release notes for Delta Player.
 ### [0.1.2 (build 1239)] - 2026-10-22
 #### Added & Improved
 - **Context Menu Interpolation:** Added a dedicated **Interpolation** submenu to the right-click menu with direct access to NVIDIA VFG quality presets (High, Medium, Low), RIFE neural models, and MicroRIFE.
-- **Independent Interpolation Toggle:** Decoupled the master on/off switch (`video.interpolation_enabled`) from the method selector in settings. Toggling frame generation no longer resets your chosen method or quality preset.
+- **Independent Interpolation Toggle:** Decoupled the master on/off switch from the method selector in settings. Toggling frame generation no longer resets your chosen method or quality preset.
 - **Vulkan Backend:** Bundled the optimized standalone `delta-player-vulkan.exe` beside the Direct3D 12 player in the portable release package.
 - **HUD Themes Documentation:** Consolidated themes documentation directly inside `HUD/themes.md`.
 
 #### Fixes
 - **Mouse Cursor Flickering:** Resolved erratic cursor oscillations / reappearance during playback with an immobile mouse on the desk. Implemented a DPI-adaptive deadzone to filter out optical sensor micro-drift and synthetic OS events during DirectComposition presentation.
 - **Notification Spam:** Eliminated redundant toast popups ("Color path" and "Tone mapping") repeatedly appearing during video playback.
-- **Portable Runtimes:** Fixed bundling of TensorRT (`tensorrt_rtx`) and NVIDIA Video Effects (`nvidia_vfx_13`) runtimes so neural frame generation works out-of-the-box in portable installations.
+- **Portable Runtimes:** Fixed bundling of TensorRT and NVIDIA Video Effects runtimes so neural frame generation works out-of-the-box in portable installations.
 
 ---
 
@@ -151,19 +151,19 @@ All notable changes and release notes for Delta Player.
 
 ### [0.1.3 (сборка 1405)] - 02.12.2026
 #### Добавлено и улучшено
-- **Поддержка геймпада (по выбору):**
-  - Добавлено управление с контроллера через `Microsoft GameInput` в разделе **Горячие клавиши → Геймпад** (по умолчанию выключено, режим работы в фоне, 1- и 2-кнопочные аккорды вроде `PadLT+PadX`, исправленный повтор переключений и изолированная библиотека `lib/gameinput/GameInputRedist.dll`).
+- **Поддержка геймпада:**
+  - Добавлено настраиваемое управление с контроллера в разделе **Горячие клавиши → Геймпад** (по умолчанию выключено, режим работы в фоне, привязка одиночных кнопок и сочетаний из двух кнопок).
 - **Плейлисты, форматы и Drag-and-Drop:**
-  - Добавлено открытие плейлистов `.m3u` и `.m3u8` (локальные/UNC пути, `file://`, HTTP/HTTPS, названия `#EXTINF` и вложенные плейлисты; манифесты HLS отклоняются как неподдерживаемые).
+  - Добавлено открытие плейлистов `.m3u` и `.m3u8` (локальные и сетевые пути, ссылки `file://`, HTTP/HTTPS, названия `#EXTINF` и вложенные плейлисты; манифесты HLS отклоняются как неподдерживаемые).
   - Добавлена поддержка `.webp` и переключения по папке с `.webp`.
   - При перетаскивании аудиофайлов на открытое окно плеера появляется оверлей выбора: **Открыть файл** или **Добавить внешнюю дорожку**; перетаскивание субтитров сразу загружает основную дорожку.
 - **Индикатор перемотки и интерфейс HUD:**
-  - Добавлена настройка **Индикация при перемотке** (`Выкл` / `Время` — компактный индикатор в левом нижнем углу / `Таймлайн`), общее время показа (`ui.seek_indicator_delay_ms`) и задержка скрытия HUD в миллисекундах (`ui.hud_hide_delay_ms`).
+  - Добавлена настройка **Индикация при перемотке** (`Выкл` / `Время` — компактный индикатор в левом нижнем углу / `Таймлайн`) с настраиваемой длительностью показа и задержкой скрытия HUD в миллисекундах.
   - Устранена обрезанная тёмная полоса тени над таймлайном и сдвиг цифр при объединении плашек текущего времени и длительности.
 - **Окно, навигация и воспроизведение:**
-  - Добавлен вариант **Во весь экран** в настройке **Размер окна при открытии** (`window.open_size=fullscreen`).
-  - Добавлены горячие клавиши по умолчанию `MediaPrev` / `MediaNext` и список **Игнорируемые папки** (`system.history_ignore_folders`) для исключения выбранных каталогов из истории просмотра.
-  - Добавлено открытие растущих локальных файлов с общим доступом записи (`FILE_SHARE_WRITE`) и ожиданием роста на EOF, а также выравнивание перемотки по ключевым кадрам для неиндексированных потоков MPEG-TS/PS.
+  - Добавлен вариант **Во весь экран** в настройке **Размер окна при открытии**.
+  - Добавлены мультимедийные клавиши переключения предыдущего и следующего файла, а также список **Игнорируемые папки** в настройках истории просмотра для исключения выбранных каталогов.
+  - Добавлено открытие локальных файлов, которые продолжают записываться или скачиваться, и улучшено выравнивание перемотки по ключевым кадрам для неиндексированных потоков MPEG-TS/PS.
 
 ---
 
@@ -206,7 +206,7 @@ All notable changes and release notes for Delta Player.
 ### [0.1.2 (сборка 1285)] - 25.10.2026
 #### Добавлено и улучшено
 - **Интеллектуальный планировщик декодирования и авто-фолбек на CPU:**
-  - Добавлен автоматический планировщик декодирования (`decode_plan`), определяющий возможности GPU-декодера, поддерживаемые профили и аппаратные особенности.
+  - Добавлен автоматический планировщик декодирования, определяющий возможности GPU-декодера, поддерживаемые профили и аппаратные особенности.
   - Автоматический переход (fallback) на декодирование силами CPU, если аппаратный декодер видеокарты не поддерживает нужный кодек, профиль или разрядность цвета, исключая ошибки воспроизведения и чёрный экран.
   - Нативная поддержка 4:2:2 и 4:2:0 высокой разрядности на GPU: раздельная загрузка плоскостей цветности (`yuv420p16`, `yuv422p`, `yuv422p16`) в Direct3D 12 и Vulkan.
   - Поддержка Vulkan Video 4:4:4 и улучшенные шейдеры апскейла цветности на GPU.
@@ -224,7 +224,7 @@ All notable changes and release notes for Delta Player.
 ### [0.1.2 (сборка 1252)] - 23.10.2026
 #### Добавлено и улучшено
 - **Настройка скорости воспроизведения:**
-  - В раздел «Система» (System) добавлены настройки скорости (`system.playback_speed` и `system.playback_speed_enabled`).
+  - В раздел «Система» (System) добавлены настройки скорости воспроизведения.
   - Возможность автоматически применять выбранную скорость воспроизведения сразу при открытии новых файлов и запуске плеера.
   - Сохранение установленной скорости в `config.ini` при её изменении через HUD-чип SPEED, ползунок или контекстное меню.
 
@@ -233,14 +233,14 @@ All notable changes and release notes for Delta Player.
 ### [0.1.2 (сборка 1239)] - 22.10.2026
 #### Добавлено и улучшено
 - **Контекстное меню интерполяции:** Добавлен пункт **«Интерполяция»** в меню по правому клику с быстрым переключением пресетов NVIDIA VFG (High, Medium, Low), моделей RIFE и MicroRIFE.
-- **Независимое включение интерполяции:** Включение/выключение генерации кадров вынесено в отдельный чекбокс (`video.interpolation_enabled`) в настройках и HUD. Переключение методов больше не сбрасывает выбранную модель или пресет качества.
+- **Независимое включение интерполяции:** Включение/выключение генерации кадров вынесено в отдельный чекбокс в настройках и HUD. Переключение методов больше не сбрасывает выбранную модель или пресет качества.
 - **Vulkan-бэкенд:** В портативный дистрибутив включён отдельный исполняемый файл `delta-player-vulkan.exe`.
 - **Документация тем:** Описание создания тем оформления перенесено напрямую в папку `HUD/themes.md`.
 
 #### Исправления
 - **Мерцание курсора мыши:** Устранено самопроизвольное появление и исчезновение курсора мыши при воспроизведении на неподвижной мыши (добавлен DPI-адаптивный порог к микродрифту оптического сенсора при DirectComposition presentation).
 - **Спам toast-уведомлений:** Отключены повторяющиеся всплывающие уведомления «Color path» и «Tone mapping» в процессе просмотра.
-- **Рантаймы интерполяции:** Исправлена комплектация портативного архива — библиотеки TensorRT (`tensorrt_rtx`) и NVIDIA Video Effects (`nvidia_vfx_13`) теперь упакованы корректно и работают «из коробки».
+- **Рантаймы интерполяции:** Исправлена комплектация портативного архива — библиотеки TensorRT и NVIDIA Video Effects теперь упакованы корректно и работают «из коробки».
 
 ---
 
