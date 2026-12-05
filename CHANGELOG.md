@@ -9,6 +9,17 @@ All notable changes and release notes for Delta Player.
 
 ## English
 
+### [0.1.3 (build 1419)] - 2026-12-05
+#### Added & Improved
+- **Spline HDR Boost (Inverse Tone Mapping):**
+  - Added optional **HDR boost (inverse tone mapping, Spline)** under Color settings and the **TONE** menu (`Spline + HDR boost`), expanding highlights on SDR sources (when TrueHDR is off) and low-peak HDR scenes up to the display peak during HDR output, while keeping SDR display output strictly compression-only.
+- **HDR Lookahead & Scene-Cut Stability:**
+  - Switched **Lookahead DTM** to Off by default and disabled future-frame peak pre-dimming during Spline HDR boost so brightness stays consistent ahead of brighter scene cuts.
+- **HUD Chip & OSD Diagnostics:**
+  - Updated the **TONE** HUD chip to clearly display `HDR boost`, `TrueHDR`, and pending transitions, and expanded the F3 technical OSD with active boost state, scene brightness, and curve parameters.
+
+---
+
 ### [0.1.3 (build 1405)] - 2026-12-02
 #### Added & Improved
 - **Gamepad Support:**
@@ -148,6 +159,17 @@ All notable changes and release notes for Delta Player.
 ---
 
 ## Русский
+
+### [0.1.3 (сборка 1419)] - 05.12.2026
+#### Добавлено и улучшено
+- **HDR boost для Spline (обратный тонмаппинг):**
+  - В настройки цвета и меню **TONE** добавлен режим **HDR boost (обратный тонмаппинг, Spline)** (`Spline + HDR boost`) для плавного расширения светов SDR (при выключенном TrueHDR) и неярких HDR-сцен до пика дисплея при HDR-выводе; при выводе на SDR-экран тонмаппинг остаётся строго компрессионным.
+- **Стабильность яркости на склейках (Lookahead DTM):**
+  - Упреждающее сглаживание динамического пика HDR по будущим кадрам (**Lookahead DTM**) переключено в положение «Выкл» по умолчанию и отключено для активного режима Spline HDR boost, чтобы яркость не проседала перед яркими переходами.
+- **Индикация HUD и диагностика OSD:**
+  - Обновлена плашка **TONE** в интерфейсе HUD для явного отображения состояний `HDR boost`, `TrueHDR` и ожидающих переключений, а также расширен технический OSD (F3) параметрами кривой и яркостью сцены.
+
+---
 
 ### [0.1.3 (сборка 1405)] - 02.12.2026
 #### Добавлено и улучшено

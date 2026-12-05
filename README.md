@@ -95,7 +95,7 @@ flowchart LR
 
 ### HDR, Dolby Vision, and picture controls
 
-- **HDR playback and dynamic tone mapping.** Play HDR10 and HLG video, adapt HDR to SDR or HDR displays, and use Dolby Vision RPU metadata from supported profiles with standard HDR10 output. Profile 7 FEL titles play using the HDR10 base layer, with the enhancement-layer residual omitted.
+- **HDR playback and dynamic tone mapping.** Play HDR10 and HLG video, adapt HDR to SDR or HDR displays with Spline and BT.2390 curves, optionally expand SDR and low-peak HDR luminance up to the display peak with Spline HDR boost, and use Dolby Vision RPU metadata from supported profiles with standard HDR10 output. Profile 7 FEL titles play using the HDR10 base layer, with the enhancement-layer residual omitted.
 - **RTX Video Super Resolution and TrueHDR.** On compatible NVIDIA GPUs, RTX VSR can upscale video or apply denoise and deblur modes at source size. RTX Video HDR (TrueHDR) converts SDR video for an HDR display.
 - **Ultrawide and image processing.** Automatic black-bar cropping adapts to changing aspect ratios. Ambilight adds a picture-matched glow around the video in the player. Picture controls include zoom, adaptive or bob deinterlacing, debanding, scaling filters, and ICC profiles for SDR.
 
