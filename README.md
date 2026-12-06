@@ -14,7 +14,7 @@ Video player for high-refresh displays, HDR films and a more visual way to navig
 
 | Motion that fits your display | More from your picture |
 | :--- | :--- |
-| **NVIDIA Video Frame Generation, RIFE and Micro Riffe**, with scene-cut detection to avoid blending across cuts. VRR-aware frame pacing. | **RTX Video Super Resolution + TrueHDR**, HDR10 / HLG, Dolby Vision metadata through HDR10 output, and dynamic tone mapping. |
+| **NVIDIA Video Frame Generation, RIFE and Micro Riffe**, with scene-cut detection to avoid blending across cuts. VRR-aware frame pacing. | **RTX Video Super Resolution + TrueHDR**, HDR10 / HLG, Dolby Vision (including Profile 7 FEL), Spline dynamic tone mapping, and optional HDR boost. |
 
 <table>
 <tr>
@@ -55,14 +55,14 @@ Video player for high-refresh displays, HDR films and a more visual way to navig
 </tr>
 </table>
 
-**Around the film:** Blu-ray ISO & 3D MVC · automatic black-bar cropping for ultrawide screens · Ambilight · two independent audio outputs · Steam Audio for headphones · GPU-drawn HUD and native searchable panels.
+**Around the film:** Blu-ray ISO, Java menus & 3D MVC · automatic black-bar cropping · Ambilight · M3U/M3U8 playlists · two independent audio outputs · Steam Audio for headphones · optional gamepad controls · GPU-drawn HUD and searchable panels.
 
 **Try it:** extract the **whole ZIP**, run `delta-player.exe` or the separate `delta-player-vulkan.exe`, and drop in a video. **F2** → settings; **F1** → controls. Portable data stays beside the app when `portable.ini` is present.
 
 <details>
 <summary>Compatibility</summary>
 
-Windows 11 x64. Direct3D 12 requires Feature Level 12_1 / Shader Model 6.6; Vulkan is a separate executable. Features depend on the GPU, driver and display. Native NVIDIA VFG targets GeForce RTX; other interpolation methods have their own requirements. VRR depends on display and driver configuration. Dolby Vision Profile 7 FEL residual is not applied. AMD and older GPU coverage remains limited.
+Windows 11 x64. Direct3D 12 requires Feature Level 12_1 / Shader Model 6.6; Vulkan is a separate executable. Features depend on the GPU, driver and display. Native NVIDIA VFG targets GeForce RTX; other interpolation methods have their own requirements. VRR depends on display and driver configuration. AMD and older GPU coverage remains limited.
 
 </details>
 
@@ -83,7 +83,7 @@ flowchart LR
 
 - **File / Source**: Media file, Blu-ray ISO / BDMV folder, or network stream.
 - **FFmpeg (Demux & Decode)**: Container demuxing and hardware (D3D12VA / CUDA) or CPU video decoding, audio decoding, and subtitle extraction.
-- **GPU Processing**: Color conversions, HDR / Dolby Vision dynamic tone mapping (DTM), neural frame generation (NVIDIA VFG / RIFE), upscaling (VSR, TrueHDR), black-bar cropping, and Ambilight.
+- **GPU Processing**: Color conversions, Dolby Vision Profile 7 FEL reconstruction, HDR / Dolby Vision dynamic tone mapping (Spline, HDR boost, BT.2390), neural frame generation (NVIDIA VFG / RIFE), upscaling (VSR, TrueHDR), black-bar cropping, and Ambilight.
 - **D3D12 / Vulkan Swapchain**: Video canvas composition with vector HUD/OSD and subtitles; Presenter pacing synchronized with display refresh rate (VRR flip model).
 - **Display & Audio**: Tear-free playback on VRR/G-Sync and HDR displays with synchronized WASAPI or dual audio output.
 
@@ -95,13 +95,13 @@ flowchart LR
 
 ### HDR, Dolby Vision, and picture controls
 
-- **HDR playback and dynamic tone mapping.** Play HDR10 and HLG video, adapt HDR to SDR or HDR displays with Spline and BT.2390 curves, optionally expand SDR and low-peak HDR luminance up to the display peak with Spline HDR boost, and use Dolby Vision RPU metadata from supported profiles with standard HDR10 output. Profile 7 FEL titles play using the HDR10 base layer, with the enhancement-layer residual omitted.
+- **HDR playback, Dolby Vision Profile 7 FEL & HDR boost.** Play HDR10, HLG, and Dolby Vision video—including full 12-bit Profile 7 FEL reconstruction and RPU dynamic metadata and display trims—with HDR10 or scRGB output. Adapt HDR to SDR or HDR displays with default Spline or BT.2390 tone mapping, optionally expand SDR (when TrueHDR is off) and low-peak HDR highlights up to the display peak with **Spline + HDR boost**, and let automatic output selection pick the right precision (`RGB10A2` / `RGBA16F` scRGB, including wide-gamut Cinema XYZ).
 - **RTX Video Super Resolution and TrueHDR.** On compatible NVIDIA GPUs, RTX VSR can upscale video or apply denoise and deblur modes at source size. RTX Video HDR (TrueHDR) converts SDR video for an HDR display.
 - **Ultrawide and image processing.** Automatic black-bar cropping adapts to changing aspect ratios. Ambilight adds a picture-matched glow around the video in the player. Picture controls include zoom, adaptive or bob deinterlacing, debanding, scaling filters, and ICC profiles for SDR.
 
 ### File formats, hardware decoding, and online playback
 
-- **Local video and audio.** Open MKV (Matroska), MP4, WebM, MOV, and MPEG transport streams, including H.264 (AVC), H.265 (HEVC), VP9, and AV1 video. Play audio-only files such as FLAC, WAV, and MP3, view WebP files, or open Blu-ray BDMV folders, ISO images, and MPLS playlists.
+- **Local video, discs, and growing files.** Open MKV (Matroska), MP4, WebM, MOV, and MPEG transport streams (including H.264/AVC, H.265/HEVC, VP9, and AV1), play audio files such as FLAC, WAV, and MP3, view WebP media, or open Blu-ray ISO images, BDMV folders, MPLS playlists, and 3D MVC stereo sources with optional BD-J Java menus. Actively downloading or growing local files can be opened and played immediately, with keyframe-aligned seeking for unindexed MPEG-TS/PS streams.
 - **GPU video decoding & Cinema JPEG 2000.** The portable Windows 11 x64 ZIP includes separate Direct3D 12 and Vulkan executables. Features GPU-accelerated decoding for DCI 2K / 4K 12-bit Cinema JPEG 2000 (`mjp2` / `xyz12le`) streams: **NVIDIA nvJPEG2000** (CUDA / zero-copy Direct3D 12 CUDA in Graphics) on NVIDIA GeForce, and **libgail (Vulkan Compute)** for AMD Radeon and Intel GPUs. Automatic decoding also checks codec profiles and hardware capabilities for standard D3D12 Video Acceleration (D3D12VA) or Vulkan Video, falling back gracefully to FFmpeg software decoding when needed.
 - **Video on demand.** Open direct HTTP or HTTPS media links. The bundled YouTube resolver targets on-demand videos and can expose multiple qualities, separate audio and video streams, and storyboard previews where available. The player supports HTTP and SOCKS5 proxies and external providers through the Source API.
 
@@ -113,7 +113,7 @@ flowchart LR
 
 ### Timeline, bookmarks, and playback controls
 
-- **Timeline navigation.** Preview thumbnails on hover, jump to chapters, scrub through keyframes, and step forward or backward frame by frame, including generated frames. Copy the underlying source frame to the Windows clipboard at its original resolution.
-- **Marks and watch history.** Bookmark scenes with timestamps, thumbnails, and comments. Search marks by file or comment and jump to the saved scene. The searchable watch history saves thumbnails and resume positions for local and network-share videos.
-- **Playlists.** Open multiple files or M3U/M3U8 playlists, or browse videos in the current folder. Drag audio files onto an open video to either replace playback or add an external audio track. Choose whether playback advances, repeats, or stops at the end.
-- **Interface and diagnostics.** Customize HUD themes, keyboard shortcuts, mouse controls, and optional gamepad bindings. Choose seek feedback behavior (off, compact bottom-left clock, or timeline reveal) and startup window sizing including fullscreen. Search settings in English or Russian and keep separate configuration profiles. The technical on-screen display and searchable Media Information panel show codec, color, frame-rate, and audio routing details.
+- **Timeline navigation & seek feedback.** Preview thumbnails on hover, jump to chapters, scrub through keyframes, and step forward or backward frame by frame, including generated frames. Choose how hotkey or gamepad seeks appear on screen (off, compact bottom-left time clock, or temporary timeline reveal) and copy the underlying source frame to the Windows clipboard at original resolution.
+- **Marks and watch history.** Bookmark scenes with timestamps, thumbnails, and comments; search marks by file or comment and jump straight to the saved scene. The searchable watch history saves thumbnails and resume positions for local and network-share videos, with an **Ignored folders** list to exclude chosen directories.
+- **Playlists & drag-and-drop.** Open multiple files or `.m3u`/`.m3u8` playlists (local, network, and HTTP/HTTPS with `#EXTINF` titles), or browse videos and `.webp` media in the current folder. Drag audio files onto an open video to either replace playback or add an external audio track, or drop subtitle files to load them right away. Choose whether playback advances, repeats, or stops at the end.
+- **Controls, interface & diagnostics.** Customize HUD themes, keyboard shortcuts (including media keys for playlist navigation), mouse gestures, and optional gamepad bindings (off by default, with single-button or 2-button chords and optional background mode). Configure startup window sizing including fullscreen, inspect controls in the interactive **F1** help overlay, search **F2** settings in English or Russian across separate profiles, and view codec, color, tone-mapping, frame-rate, and audio routing details in the technical OSD and **F3** Media Information panel.
