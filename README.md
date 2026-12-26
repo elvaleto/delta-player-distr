@@ -12,15 +12,27 @@ Video player for high-refresh displays, HDR films and a more visual way to navig
 
 </div>
 
-| Motion that fits your display | More from your picture |
-| :--- | :--- |
-| **NVIDIA Video Frame Generation, RIFE and Micro Riffe**, with scene-cut detection to avoid blending across cuts. VRR-aware frame pacing. | **RTX Video Super Resolution + TrueHDR**, HDR10 / HLG, Dolby Vision (including Profile 7 FEL), Spline dynamic tone mapping, and optional HDR boost. |
+1. **Frame interpolation with NVIDIA VideoFX Frame Generation + scene-cut detection.**
+   - Works on all NVIDIA RTX GPUs.
+   - For AMD/Intel and weaker GPUs, **RIFE** and an ultra-lightweight shader neural network (**Micro Riffe**) are included - not on par with NVIDIA, of course, but they work everywhere.
+2. **3D audio:** software-decodes **Dolby Atmos, DTS:X, MPEG-H**, and more directly on the PC with no receiver, converting them to binaural audio for regular headphones (**SOFA HRTF** support) or 3D audio for stereo speakers (experimental).
+   - Built-in **3D visualizer** and **audio simulator** for testing and tuning speakers.
+3. **Full display sync and VRR:** optionally set a minimum FPS (the player multiplies frames) so 24 fps video does not flicker or drop out of VRR.
+4. **HDR and Dolby Vision:** dynamic tone mapping (**DTM**) matched to your display's brightness, full **Dolby Vision** (including **Profile 7 FEL**) over HDR10/scRGB, plus **HDR boost** - movies are often only 300-400 nits, and the player can pull out bright highlights to match your monitor's capabilities.
+5. **Custom C++ and DirectX 12 engine** (plus a separate **Vulkan** build), multithreaded, with no heavy frameworks. Instant launch, fast seeking and timeline thumbnails, and GPU-drawn HUD and overlays (vectors and shaders).
+6. **Handy extras:** auto-discovery of subtitles and audio tracks in subfolders, **Ambilight**, automatic black-bar cropping, timeline marks, and simultaneous audio output to multiple devices.
 
 <table>
 <tr>
 <td colspan="2" valign="top">
 <strong>Playback HUD</strong><br><br>
 <a href="assets/hud.webp"><img src="assets/hud.webp" alt="Playback HUD: Dolby Vision color path, tone mapping, audio layout and timeline previews with chapters and marks" width="100%"></a>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+<strong>3D audio simulator &amp; visualizer</strong><br><br>
+<a href="assets/audio_simulator.jpg"><img src="assets/audio_simulator.jpg" alt="3D audio simulator and spatial visualizer: speaker layout radar, moving 3D object controls, binaural and transaural XTC modes, and live 3D sound field" width="100%"></a>
 </td>
 </tr>
 <tr>
@@ -55,14 +67,14 @@ Video player for high-refresh displays, HDR films and a more visual way to navig
 </tr>
 </table>
 
-**Around the film:** Blu-ray ISO, Java menus & 3D MVC · automatic black-bar cropping · Ambilight · M3U/M3U8 playlists · two independent audio outputs · Steam Audio for headphones · optional gamepad controls · GPU-drawn HUD and searchable panels.
+**Around the film:** Blu-ray ISO, Java menus & 3D MVC · M3U/M3U8 playlists · optional gamepad controls · searchable panels.
 
 **Try it:** extract the **whole ZIP**, run `delta-player.exe` or the separate `delta-player-vulkan.exe`, and drop in a video. **F2** → settings; **F1** → controls. Portable data stays beside the app when `portable.ini` is present.
 
 <details>
 <summary>Compatibility</summary>
 
-Windows 11 x64. Direct3D 12 requires Feature Level 12_1 / Shader Model 6.6; Vulkan is a separate executable. Features depend on the GPU, driver and display. Native NVIDIA VFG targets GeForce RTX; other interpolation methods have their own requirements. VRR depends on display and driver configuration. AMD and older GPU coverage remains limited.
+Windows 11 x64. Direct3D 12 requires Feature Level 12_1 / Shader Model 6.6; Vulkan is a separate executable. Features depend on the GPU, driver and display. Native NVIDIA VFG targets GeForce RTX 40/50, while RTX 20/30 uses an experimental compatibility layer; other interpolation methods have their own requirements. VRR depends on display and driver configuration. AMD and older GPU coverage remains limited.
 
 </details>
 
@@ -77,7 +89,7 @@ flowchart LR
     C -->|Finished Canvas| D["<b>D3D12 / Vulkan Swapchain</b><br/>Video + HUD / OSD Composition<br/>Presenter Pacing (VRR Flip)"]
     D --> E["<b>Display / Screen</b><br/>VRR / G-Sync & HDR Output"]
 
-    B -.->|Audio PCM| F["<b>Audio Engine</b><br/>WASAPI / Dual Output<br/>Spatial HRTF"]
+    B -.->|Audio PCM| F["<b>Audio Engine</b><br/>WASAPI / Main + N<br/>3D Audio & HRTF"]
     F -.-> G["<b>Audio Output</b><br/>Speakers / Headphones"]
 ```
 
@@ -85,11 +97,11 @@ flowchart LR
 - **FFmpeg (Demux & Decode)**: Container demuxing and hardware (D3D12VA / CUDA) or CPU video decoding, audio decoding, and subtitle extraction.
 - **GPU Processing**: Color conversions, Dolby Vision Profile 7 FEL reconstruction, HDR / Dolby Vision dynamic tone mapping (Spline, HDR boost, BT.2390), neural frame generation (NVIDIA VFG / RIFE), upscaling (VSR, TrueHDR), black-bar cropping, and Ambilight.
 - **D3D12 / Vulkan Swapchain**: Video canvas composition with vector HUD/OSD and subtitles; Presenter pacing synchronized with display refresh rate (VRR flip model).
-- **Display & Audio**: Tear-free playback on VRR/G-Sync and HDR displays with synchronized WASAPI or dual audio output.
+- **Display & Audio**: Tear-free playback on VRR/G-Sync and HDR displays alongside a Main WASAPI output and up to seven additional devices with 3D spatial processing.
 
 ### Video frame interpolation and refresh rate
 
-- **Neural frame generation.** Choose NVIDIA Video Frame Generation (VFG), RIFE, or the lightweight Micro Riffe compute shader. Native VFG targets GeForce RTX GPUs. RIFE runs through TensorRT on compatible NVIDIA GPUs. The Direct3D 12 build also offers DirectML and TensorRT with CUDA in Graphics (CiG).
+- **Neural frame generation.** Choose NVIDIA Video Frame Generation (VFG), RIFE, or the lightweight Micro Riffe compute shader. Native VFG targets GeForce RTX 40/50 GPUs, with experimental compatibility support for RTX 20/30. RIFE runs through TensorRT on compatible NVIDIA GPUs. The Direct3D 12 build also offers DirectML and TensorRT with CUDA in Graphics (CiG).
 - **Frame rate and scene cuts.** Target your display's refresh rate, a fixed frame rate, or a multiple of the source frame rate. Adjust the resolution used for generation to suit your GPU. Scene-cut detection can skip interpolation at cuts to avoid blending adjacent shots.
 - **VRR and fixed-refresh playback.** Frame pacing supports variable refresh rate (VRR) on compatible displays. Configurable frame repeats let you target a minimum presentation rate or the highest multiple that fits the display refresh rate.
 
@@ -107,7 +119,7 @@ flowchart LR
 
 ### Audio output and subtitles
 
-- **Two audio devices.** Route the same track or two different tracks to separate devices with independent volume and processing. Available routes include multichannel WASAPI and Windows Spatial Audio. Steam Audio provides binaural playback for stereo headphones with built-in or custom SOFA HRTFs. Compatible single-output HDMI setups can pass through AC-3, E-AC-3, and 48 kHz Dolby TrueHD.
+- **3D audio, multi-device output, and speaker simulator.** Software-decode **Dolby Atmos** (TrueHD and E-AC-3 JOC), **DTS:X**, **Auro-3D**, and **MPEG-H** directly on the PC without an external receiver. Render spatial audio to regular stereo headphones with **Delta Binaural** or **Steam Audio** (using built-in or custom **SOFA HRTF** profiles), to stereo loudspeakers with experimental **Delta Transaural (XTC)** crosstalk cancellation, or via **Windows Spatial Audio**. Route the same track or different tracks to a Main WASAPI output and up to seven additional devices with independent per-device profiles, volume, and processing. Compatible single-output HDMI setups can pass through AC-3, E-AC-3, TrueHD, and DTS/DTS-HD/DTS:X bitstreams. Includes a built-in **3D visualizer** and **audio simulator** for testing and tuning speakers and headphones.
 - **External tracks and dual subtitles.** Discover matching audio and subtitle files in subfolders and select tracks by preferred language. Display primary and additional subtitles together, with settings for placement, styling, and timing. Formats include SRT, ASS and SSA text subtitles and embedded PGS and VobSub bitmap subtitles.
 - **Speed and sync.** Change playback speed from 0.1× to 3.0× with pitch preservation for PCM audio. Adjust audio and subtitle timing offsets while watching.
 
